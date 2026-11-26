@@ -4,7 +4,7 @@
 # EXPECTATIONS:
 #   - inserted trailing NEWLINE token
 #   - inserted trailing DEDENT token
-#   - no error message
+#   - no error
 
 if True:
     j = 0   # there is no newline at the end of this code

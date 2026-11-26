@@ -3,5 +3,5 @@
 #
 # EXPECTATIONS:
 #   - hidden NEWLINE tokens (channel=1) before the first statement
-#   - no error message
+#   - no error
 i = 1

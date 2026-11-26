@@ -3,6 +3,6 @@
 #
 # EXPECTATIONS:
 #   - inserted trailing NEWLINE token
-#   - no error message
+#   - no error
 
 i = 1   # there is no newline at the end of this code

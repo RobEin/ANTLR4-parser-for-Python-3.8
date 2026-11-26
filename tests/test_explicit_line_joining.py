@@ -3,7 +3,7 @@
 #
 # EXPECTATIONS:
 #   - hiden (channel=1) EXPLICIT_LINE_JOINING token
-#   - no error message
+#   - no error
 
 i = 1 \
   + 2

@@ -3,7 +3,7 @@
 #
 # EXPECTATIONS:
 #   - hidden NEWLINE token (channel=1) after the opening parenthesis
-#   - no error message
+#   - no error
 
 print(1
     + 2)

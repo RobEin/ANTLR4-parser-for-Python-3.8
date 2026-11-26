@@ -8,4 +8,4 @@ def inc(value):
 # EXPECTATIONS:
 #   - hidden NEWLINE tokens (channel=1) before a COMMENT token
 #   - hidden NEWLINE token (channel=1) before the blank line
-#   - no error message
+#   - no error
