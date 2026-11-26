@@ -72,7 +72,7 @@ EQUAL            : '=';
 DOT              : '.';
 PERCENT          : '%';
 EQEQUAL          : '==';
-// INEQUAL          : '<>'; // <> isn't actually a valid comparison operator in Python. It's here for the sake of a __future__ import described in PEP 401 (which really works :-)
+INEQUAL          : '<>'; // Support for "from __future__ import barry_as_FLUFL" is not implemented.
 NOTEQUAL         : '!=';
 LESSEQUAL        : '<=';
 GREATEREQUAL     : '>=';

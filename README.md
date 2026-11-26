@@ -14,6 +14,15 @@
 
 #### [Previous changes](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8/blob/main/changes.md)<br/><br/>
 
+### Tokenization Compatibility:
+The lexer was tested against the complete source code of the Python 3.8 Standard Lib directory. After some conversion, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer (tokenize.py).
+The two lists matched 100%. Naturally, this does not rule out the possibility that the lexer may still contain bugs.
+
+### Limitations:
+This lexer/parser is not intended to detect and report all syntax errors in the Python source code being analyzed.
+The lexer and parser handle erroneous input only to the extent necessary for parsing. Therefore, when processing syntactically invalid source code, the lexer/parser does not guarantee that all errors will be detected or reported.
+For reliable analysis, it is recommended to verify before running the lexer/parser that the source code conforms to the Python language rules, for example by using the appropriate version of the Python interpreter.
+
 ### Related links:
 [ANTLR 4](https://www.antlr.org/)
 
