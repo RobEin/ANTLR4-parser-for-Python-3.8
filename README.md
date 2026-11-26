@@ -1,18 +1,17 @@
 # ANTLR4 parser for Python 3.8.20 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
+## 
 ### About files:
- - PythonParser.g4 is the ANTLR4 parser grammar that based on the last "traditional" [Python grammar](https://docs.python.org/3.8/reference/grammar.html) which not yet written in [PEG](https://peps.python.org/pep-0617/)<br/><br/>
+- PythonParser.g4 is the ANTLR4 parser grammar that based on the last "traditional" [Python grammar](https://docs.python.org/3.8/reference/grammar.html) which not yet written in [PEG](https://peps.python.org/pep-0617/)
+- PythonLexerBase:
+  - handles the Python indentations
+  - creates encoding token
+  - and manage many other things
 
- - PythonLexerBase:
-   - handles the Python indentations
-   - creates encoding token
-   - and manage many other things<br/><br/>
-
- ### Recent changes:
+### Recent changes:
 - tokenizing BOM Unicode character at the start of the file so it is skipped in the token stream
 - moved encoding detection from PythonLexerBase to a separate component (grun4py)
 
-#### [Previous changes](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8/blob/main/changes.md)<br/><br/>
+#### [Previous changes](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8/blob/main/changes.md)
 
 ### Tokenization Compatibility:
 The lexer was tested against the complete source code of the Python 3.8 Standard Lib directory. After some conversion, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer (tokenize.py).
