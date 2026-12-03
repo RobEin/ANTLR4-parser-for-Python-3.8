@@ -29,8 +29,12 @@ THE SOFTWARE.
 using Antlr4.Runtime;
 using System.Collections.Frozen;
 
-//#nullable enable
-[assembly: CLSCompliant(true)]//#nullable disable
+#if NET
+[assembly: System.CLSCompliant(true)]
+#else // C# script
+#nullable enable annotations
+#nullable disable warnings
+#endif
 
 public abstract class PythonLexerBase : Lexer
 {
@@ -150,8 +154,7 @@ public abstract class PythonLexerBase : Lexer
 
     private void ProcessCurrentToken()
     {
-        if (this.previousPendingTokenType == TokenConstants.EOF)
-            return;
+        if (this.previousPendingTokenType == TokenConstants.EOF) return;
 
         this.SetCurrentAndLookAheadTokens();
         if (this.indentationLengthStack.Count == 0) // We're at the first token
@@ -369,7 +372,7 @@ public abstract class PythonLexerBase : Lexer
             {
                 switch (ch)
                 {
-                    case ' ': // space
+                    case ' ':
                         length++;
                         break;
 
@@ -865,7 +868,7 @@ public abstract class PythonLexerBase : Lexer
         this.AddPendingToken(token);
     }
 
-    private void CreateAndAddPendingToken(IToken originalToken, int tokenType, string? tokenText = null)
+    private void CreateAndAddPendingToken(IToken originalToken, int tokenType, string? tokenText)
     {
         var token = new CommonToken(originalToken);
         token.Type = tokenType;

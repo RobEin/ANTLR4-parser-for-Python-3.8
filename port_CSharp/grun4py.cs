@@ -267,7 +267,7 @@ public static class Grun4py
                            && !IsUTF8(commentEncoding);
         if (hasConflict)
         {
-            throw new IOException($"Encoding conflict for '{Path.GetFileName(filePath)}': " + $"UTF-8 BOM and encoding declaration '{commentEncoding}'");
+            throw new IOException($"Encoding conflict for '{Path.GetFileName(filePath)}': {Grun4py.DEFAULT_ENCODING} BOM");
         }
         return string.IsNullOrEmpty(commentEncoding) ? Grun4py.DEFAULT_ENCODING : commentEncoding;
     }

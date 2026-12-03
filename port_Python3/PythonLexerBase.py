@@ -25,7 +25,7 @@
 # Developed by : Robert Einhorn
 
 from collections import deque
-from typing import TextIO, Optional
+from typing import TextIO
 from antlr4 import InputStream, Lexer, Token
 from antlr4.Token import CommonToken
 import sys
@@ -48,8 +48,9 @@ class PythonLexerBase(Lexer):
         self._init()
 
     def _init(self) -> None:
-        # Indentation handling
         self._source_encoding: str = ""
+
+        # Indentation handling
         self._indentation_length_stack: list[int] = []
 
         # Queued tokens waiting to be emitted to the token stream
@@ -178,7 +179,7 @@ class PythonLexerBase(Lexer):
                 err_msg: str = "first statement indented"
                 self._report_lexer_error(err_msg)
                 # insert an INDENT token before the first statement to trigger an 'unexpected indent' error later in the parser
-                self._create_and_add_pending_token(self.INDENT, PythonLexerBase._ERR_TXT + err_msg, self._cur_token)
+                self._create_and_add_pending_token(self._cur_token, self.INDENT, PythonLexerBase._ERR_TXT + err_msg)
 
     # ===================== Indentation Handling =====================
     # Processes NEWLINE tokens, computes indentation length from leading
@@ -217,7 +218,7 @@ class PythonLexerBase(Lexer):
     def _insert_INDENT_or_DEDENT_token(self, indent_length: int) -> None:
         prev_indent_length: int = self._indentation_length_stack[-1]  # stack peek
         if indent_length > prev_indent_length:
-            self._create_and_add_pending_token(self.INDENT, None, self._la_token)
+            self._create_and_add_pending_token(self._la_token, self.INDENT, None)
             self._indentation_length_stack.append(indent_length)  # stack push
             return
 
@@ -225,7 +226,7 @@ class PythonLexerBase(Lexer):
             self._indentation_length_stack.pop()
             prev_indent_length = self._indentation_length_stack[-1]  # stack peek
             if indent_length <= prev_indent_length:
-                self._create_and_add_pending_token(self.DEDENT, None, self._la_token)
+                self._create_and_add_pending_token(self._la_token, self.DEDENT, None)
             else:
                 self._report_error("inconsistent dedent")
 
@@ -559,11 +560,11 @@ class PythonLexerBase(Lexer):
         # insert an empty FSTRING_MIDDLE or TSTRING_MIDDLE token instead of the missing format specification
         match self._cur_token.type:
             case self.COLON:
-                self._create_and_add_pending_token(self._active_interpolated_string_middle_token_type, "", self._la_token)
+                self._create_and_add_pending_token(self._la_token, self._active_interpolated_string_middle_token_type, "")
             case self.RBRACE:
                 # only when the previous brace expression is not a dictionary comprehension or set comprehension
                 if not self._is_valid_dictionary_or_set_comprehension_expression(self._last_closed_brace_expression):
-                    self._create_and_add_pending_token(self._active_interpolated_string_middle_token_type, "", self._la_token)
+                    self._create_and_add_pending_token(self._la_token, self._active_interpolated_string_middle_token_type, "")
 
     # Determines whether the collected brace expression forms a dictionary or set
     # comprehension. Used to enforce Python’s rule that outermost f-string brace
@@ -602,7 +603,7 @@ class PythonLexerBase(Lexer):
             case self.NEWLINE | self.DEDENT:
                 pass  # no trailing NEWLINE token is needed
             case _:  # insert an extra trailing NEWLINE token that serves as the end of the last statement
-                self._create_and_add_pending_token(self.NEWLINE, None, self._la_token)  # _la_token is EOF
+                self._create_and_add_pending_token(self._la_token, self.NEWLINE, None)  # _la_token is EOF
         self._insert_INDENT_or_DEDENT_token(0)  # Now insert as much trailing DEDENT tokens as needed
 
     def _handle_EOF_token(self) -> None:
@@ -619,7 +620,7 @@ class PythonLexerBase(Lexer):
         original_token.channel = Token.HIDDEN_CHANNEL
         self._add_pending_token(original_token)
 
-    def _create_and_add_pending_token(self, token_type: int, token_text: Optional[str], original_token: CommonToken) -> None:
+    def _create_and_add_pending_token(self, original_token: CommonToken, token_type: int, token_text: list[str] | None) -> None:
         token: CommonToken = original_token.clone()
         token.type = token_type
         token.channel = Token.DEFAULT_CHANNEL
@@ -652,5 +653,5 @@ class PythonLexerBase(Lexer):
     def _report_error(self, err_msg: str) -> None:
         self._report_lexer_error(err_msg)
 
-        self._create_and_add_pending_token(self.ERRORTOKEN, PythonLexerBase._ERR_TXT + err_msg, self._la_token)
+        self._create_and_add_pending_token(self._la_token, self.ERRORTOKEN, PythonLexerBase._ERR_TXT + err_msg)
         # the ERRORTOKEN also triggers a parser error

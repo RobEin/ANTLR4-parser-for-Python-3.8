@@ -91,7 +91,7 @@ export default abstract class PythonLexerBase extends Lexer {
         this.currentLexerMode = Lexer.DEFAULT_MODE;
         this.lexerModeStack = [];
         this.curToken = null!;
-        this.laToken = null!;        
+        this.laToken = null!;
     }
 
     /**
@@ -110,8 +110,7 @@ export default abstract class PythonLexerBase extends Lexer {
     }
 
     private processCurrentToken(): void {
-        if (this.previousPendingTokenType === PythonLexer.EOF)
-            return;
+        if (this.previousPendingTokenType === PythonLexer.EOF) { return; }
 
         this.setCurrentAndLookAheadTokens();
         if (this.indentationLengthStack.length === 0) { // We're at the first token

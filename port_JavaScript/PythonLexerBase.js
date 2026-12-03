@@ -112,9 +112,7 @@ export default class PythonLexerBase extends Lexer {
     }
 
     #processCurrentToken() {
-        if (this.#previousPendingTokenType === Token.EOF) {
-            return;
-        }
+        if (this.#previousPendingTokenType === Token.EOF) { return; }
 
         this.#setCurrentAndLookAheadTokens();
         if (this.#indentationLengthStack.length === 0) { // We're at the first token
@@ -171,11 +169,10 @@ export default class PythonLexerBase extends Lexer {
 
     }
 
-    // - initialize indent stack
-    // - skip BOM token
-    // - insert ENCODING token (if any)
-    // - hide leading NEWLINE(s)
-    // - insert leading INDENT if first statement is indented
+    // ===================== Leading‑Token Preprocessing =====================
+    // Handles BOM skipping, ENCODING token insertion, suppression of leading
+    // NEWLINE tokens, and validation of the first INDENT before normal token
+    // processing begins.
 
     #handleStartOfInput() {
         // - initialize indent stack with a default 0 indentation length
@@ -209,7 +206,7 @@ export default class PythonLexerBase extends Lexer {
         } // continue the processing of the EOF token with #processCurrentToken()
     }
 
-    #insertENCODINGtoken() {
+    #insertENCODINGtoken() { // https://peps.python.org/pep-0263/
         if (this.#sourceEncoding === "") return;
 
         const encodingToken = this.#curToken.clone();

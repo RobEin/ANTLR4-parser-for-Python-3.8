@@ -1,5 +1,3 @@
-package io.github.robeein.pythonparser;
-
 import org.antlr.v4.runtime.*;
 
 import java.io.IOException;
@@ -24,7 +22,7 @@ import java.util.regex.Pattern;
  * GRUN (Grammar Unit Test) for Python - Java 8 implementation
  */
 public class grun4py {
-    private static final String DEFAULT_ENCODING = PythonLexer.DEFAULT_ENCODING; // Python 2 = ASCII, Python 3 = utf-8
+    private static final String DEFAULT_ENCODING = PythonLexer.DEFAULT_ENCODING; // Python 2: ASCII, Python 3: utf-8
     private static final byte[] UTF8_BOM = {(byte) 0xEF, (byte) 0xBB, (byte) 0xBF};
     private static final byte[] UTF32_BE_BOM = {0x00, 0x00, (byte) 0xFE, (byte) 0xFF};
     private static final byte[] UTF32_LE_BOM = {(byte) 0xFF, (byte) 0xFE, 0x00, 0x00};
@@ -263,7 +261,7 @@ public class grun4py {
 
         if (hasConflict) {
             throw new IOException(
-                    "Encoding conflict for '" + filePath.getFileName() + "': UTF-8 BOM and encoding declaration '" + commentEncoding + "'");
+                    "Encoding problem for '" + filePath.getFileName() + "': " + grun4py.DEFAULT_ENCODING + " BOM");
         }
 
         return commentEncoding.isEmpty()

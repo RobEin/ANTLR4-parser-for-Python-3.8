@@ -30,8 +30,6 @@ THE SOFTWARE.
 
 // ****  Implemented in Java 8 for compatibility with ANTLR4 Java runtime ****
 
-package io.github.robein.pythonparser;
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
