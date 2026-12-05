@@ -154,7 +154,7 @@ public abstract class PythonLexerBase : Lexer
 
     private void ProcessCurrentToken()
     {
-        if (this.previousPendingTokenType == TokenConstants.EOF) return;
+        if (this.previousPendingTokenType == TokenConstants.EOF) { return; }
 
         this.SetCurrentAndLookAheadTokens();
         if (this.indentationLengthStack.Count == 0) // We're at the first token
@@ -257,7 +257,7 @@ public abstract class PythonLexerBase : Lexer
 
     private void InsertENCODINGtoken() // https://peps.python.org/pep-0263/
     {
-        if (this.sourceEncoding == string.Empty) return;
+        if (this.sourceEncoding == string.Empty) { return; }
 
         var encodingToken = new CommonToken(this.curToken);
         encodingToken.Type = PythonLexer.ENCODING;
@@ -479,7 +479,7 @@ public abstract class PythonLexerBase : Lexer
 
     private void AppendToBraceExpression(string text)
     {
-        if (this.braceExpressionStack.Count == 0) throw new InvalidOperationException($"Cannot append to brace expression: stack is empty. (detected at line {curToken.Line})");
+        if (this.braceExpressionStack.Count == 0) { throw new InvalidOperationException($"Cannot append to brace expression: stack is empty. (detected at line {curToken.Line})"); }
 
         var top = this.braceExpressionStack.Pop();
         this.braceExpressionStack.Push(top + text);
@@ -487,7 +487,7 @@ public abstract class PythonLexerBase : Lexer
 
     private void IncrementBraceDepth()
     {// increment the last element
-        if (this.parenOrBracketOpenedStack.Count == 0) throw new InvalidOperationException($"Cannot increment brace depth. (detected at line {curToken.Line})");
+        if (this.parenOrBracketOpenedStack.Count == 0) { throw new InvalidOperationException($"Cannot increment brace depth. (detected at line {curToken.Line})"); }
 
         var top = this.parenOrBracketOpenedStack.Pop();
         this.parenOrBracketOpenedStack.Push(top + 1);
@@ -495,10 +495,10 @@ public abstract class PythonLexerBase : Lexer
 
     private void DecrementBraceDepth()
     {// decrement the last element
-        if (this.parenOrBracketOpenedStack.Count == 0) throw new InvalidOperationException($"Cannot decrement brace depth: stack is empty. (detected at line {curToken.Line})");
+        if (this.parenOrBracketOpenedStack.Count == 0) { throw new InvalidOperationException($"Cannot decrement brace depth: stack is empty. (detected at line {curToken.Line})"); }
 
         var top = this.parenOrBracketOpenedStack.Pop();
-        if (top <= 0) throw new InvalidOperationException($"Cannot decrement brace depth: depth is already zero. (detected at line {curToken.Line})");
+        if (top <= 0) { throw new InvalidOperationException($"Cannot decrement brace depth: depth is already zero. (detected at line {curToken.Line})"); }
 
         this.parenOrBracketOpenedStack.Push(top - 1);
     }
@@ -552,13 +552,13 @@ public abstract class PythonLexerBase : Lexer
 
     private void SetLexerModeByCOLONorCOLONEQUALtoken()
     {
-        if (this.parenOrBracketOpenedStack.Count == 0) throw new InvalidOperationException($"Cannot peek brace depth: stack is empty. (detected at line {curToken.Line})");
+        if (this.parenOrBracketOpenedStack.Count == 0) { throw new InvalidOperationException($"Cannot peek brace depth: stack is empty. (detected at line {curToken.Line})"); }
 
         // Exit early when the current lexer mode indicates an open parenthesis/bracket
         var opened = this.parenOrBracketOpenedStack.Peek() != 0;
-        if (opened) return;
+        if (opened) { return; }
 
-        if (this.lexerModeStack.Count == 0) throw new InvalidOperationException($"Cannot peek lexer mode: stack is empty. (detected at line {curToken.Line})");
+        if (this.lexerModeStack.Count == 0) { throw new InvalidOperationException($"Cannot peek lexer mode: stack is empty. (detected at line {curToken.Line})"); }
 
         // COLONEQUAL token will be replaced with a COLON token in ProcessCurrentToken()
         var prevLexerMode = this.lexerModeStack.Peek();
@@ -648,10 +648,10 @@ public abstract class PythonLexerBase : Lexer
 
     private void PopByBRACE()
     {
-        if (this.parenOrBracketOpenedStack.Count == 0) throw new InvalidOperationException($"Cannot pop brace depth: stack is empty. (detected at line {curToken.Line})");
+        if (this.parenOrBracketOpenedStack.Count == 0) { throw new InvalidOperationException($"Cannot pop brace depth: stack is empty. (detected at line {curToken.Line})"); }
         this.parenOrBracketOpenedStack.Pop();
         
-        if (this.braceExpressionStack.Count == 0) throw new InvalidOperationException($"Cannot pop brace expression: stack is empty. (detected at line {curToken.Line})");
+        if (this.braceExpressionStack.Count == 0) { throw new InvalidOperationException($"Cannot pop brace expression: stack is empty. (detected at line {curToken.Line})"); }
         var parentBraceExpression = this.braceExpressionStack.Pop();
 
         this.lastClosedBraceExpression = parentBraceExpression + "}";
@@ -772,7 +772,7 @@ public abstract class PythonLexerBase : Lexer
 
     private void PopLexerMode()
     {
-        if (this.lexerModeStack.Count == 0) throw new InvalidOperationException($"Cannot pop lexer mode: stack is empty. (detected at line {curToken.Line})");
+        if (this.lexerModeStack.Count == 0) { throw new InvalidOperationException($"Cannot pop lexer mode: stack is empty. (detected at line {curToken.Line})"); }
         
         this.PopMode();
         this.currentLexerMode = this.lexerModeStack.Pop();
@@ -818,8 +818,7 @@ public abstract class PythonLexerBase : Lexer
         parser.RemoveErrorListeners();
 
         parser.dictcomp(); // Try parsing as dictionary comprehension
-        if (parser.NumberOfSyntaxErrors == 0)
-            return true;
+        if (parser.NumberOfSyntaxErrors == 0) { return true; }
 
         tokenStream.Seek(0);
         parser = new PythonParser(tokenStream);

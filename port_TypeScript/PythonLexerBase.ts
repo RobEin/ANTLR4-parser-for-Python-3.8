@@ -203,7 +203,7 @@ export default abstract class PythonLexerBase extends Lexer {
     }
 
     private insertENCODINGtoken(): void { // https://peps.python.org/pep-0263/
-        if (this.sourceEncoding === '') return;
+        if (this.sourceEncoding === '') { return; }
 
         const encodingToken: Token = this.curToken.clone();
         encodingToken.type = PythonLexer.ENCODING;
@@ -390,21 +390,21 @@ export default abstract class PythonLexerBase extends Lexer {
 
     private appendToBraceExpression(text: string): void {
         const top: string = this.braceExpressionStack.pop() ?? "";
-        if (top === "") {throw new Error(`Cannot append to brace expression. (detected at line ${this.curToken.line})`);}
+        if (top === "") { throw new Error(`Cannot append to brace expression. (detected at line ${this.curToken.line})`); }
 
         this.braceExpressionStack.push(top + text);
     }
 
     private incrementBraceDepth(): void { // increment the last element (stack peek + 1)
         const top: number = this.parenOrBracketOpenedStack.pop() ?? -1;
-        if (top === -1) {throw new Error(`Cannot increment brace depth. (detected at line ${this.curToken.line})`);}
+        if (top === -1) { throw new Error(`Cannot increment brace depth. (detected at line ${this.curToken.line})`); }
 
         this.parenOrBracketOpenedStack.push(top + 1);
     }
 
     private decrementBraceDepth(): void { // decrement the last element (stack peek - 1)
         const top: number = this.parenOrBracketOpenedStack.pop() ?? -1;
-        if (top <= 0) {throw new Error(`Cannot decrement brace depth. (detected at line ${this.curToken.line})`);}
+        if (top <= 0) { throw new Error(`Cannot decrement brace depth. (detected at line ${this.curToken.line})`); }
 
         this.parenOrBracketOpenedStack.push(top - 1);
     }
@@ -488,13 +488,15 @@ export default abstract class PythonLexerBase extends Lexer {
 
     private setLexerModeByCOLONorCOLONEQUALtoken(): void {
         const parenOrBracketOpened: number = this.parenOrBracketOpenedStack.at(-1) ?? -1; /* stack peek */
-        if (parenOrBracketOpened === -1) {throw new Error(`Cannot peek parenthesis/bracket depth. (detected at line ${this.curToken.line})`);}
+        if (parenOrBracketOpened === -1) { throw new Error(`Cannot peek parenthesis/bracket depth. (detected at line ${this.curToken.line})`); }
 
         // Exit early when the current lexer mode indicates an open parenthesis/bracket
-        if (parenOrBracketOpened > 0) return;
+        if (parenOrBracketOpened > 0) {
+            return;
+        }
 
         const prevLexerMode: number = this.lexerModeStack.at(-1) ?? -1; /* stack peek */
-        if (prevLexerMode === -1) {throw new Error(`Cannot peek lexer mode. (detected at line ${this.curToken.line})`);}
+        if (prevLexerMode === -1) { throw new Error(`Cannot peek lexer mode. (detected at line ${this.curToken.line})`); }
 
         // COLONEQUAL token will be replaced with a COLON token in processCurrentToken()
         switch (prevLexerMode) {
@@ -581,17 +583,17 @@ export default abstract class PythonLexerBase extends Lexer {
     }
 
     private popByBRACE(): void {
-        if (this.parenOrBracketOpenedStack.length <= 0) {throw new Error(`Cannot pop brace depth: stack is empty. (detected at line ${this.curToken.line})`);}
+        if (this.parenOrBracketOpenedStack.length <= 0) { throw new Error(`Cannot pop brace depth: stack is empty. (detected at line ${this.curToken.line})`); }
         this.parenOrBracketOpenedStack.pop();
         
         let parentBraceExpression: string = this.braceExpressionStack.pop() ?? "";
-        if (parentBraceExpression === "") {throw new Error(`Cannot pop brace expression. (detected at line ${this.curToken.line})`);}
+        if (parentBraceExpression === "") { throw new Error(`Cannot pop brace expression. (detected at line ${this.curToken.line})`); }
 
         this.lastClosedBraceExpression = parentBraceExpression + "}";
         if (this.braceExpressionStack.length > 0) {
             // Extend the current brace expression by adding the previous expression
             parentBraceExpression = this.braceExpressionStack.pop() ?? "";
-            if (parentBraceExpression === "") {throw new Error(`Cannot pop brace expression. (detected at line ${this.curToken.line})`);}
+            if (parentBraceExpression === "") { throw new Error(`Cannot pop brace expression. (detected at line ${this.curToken.line})`); }
 
             this.braceExpressionStack.push(parentBraceExpression + this.lastClosedBraceExpression);
         }
@@ -692,7 +694,7 @@ export default abstract class PythonLexerBase extends Lexer {
     private popLexerMode(): void {
         this.popMode();
         this.currentLexerMode = this.lexerModeStack.pop() ?? -1;
-        if (this.currentLexerMode === -1) {throw new Error(`Cannot pop lexer mode. (detected at line ${this.curToken.line})`);}
+        if (this.currentLexerMode === -1) { throw new Error(`Cannot pop lexer mode. (detected at line ${this.curToken.line})`); }
     }
 
     // ===================== Format‑Specifier Handling =====================
